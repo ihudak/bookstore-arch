@@ -1,4 +1,34 @@
 # The catalog of BookStore's architecture artifacts.
 # One entry per artifact: id, type, title, status, path, tags.
 # Grouped by type, decisions last; a new ADR's entry is appended at the end.
-artifacts: []
+artifacts:
+  - id: ADR-0001
+    type: decision
+    title: Record architecture decisions
+    status: accepted
+    path: decisions/ADR-0001-record-architecture-decisions.md
+    tags: ["architecture", "process"]
+  - id: ADR-0002
+    type: decision
+    title: One database per service
+    status: accepted
+    path: decisions/ADR-0002-one-database-per-service.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "PostgreSQL", "MySQL", "data ownership"]
+  - id: ADR-0003
+    type: decision
+    title: Services talk synchronously over REST
+    status: accepted
+    path: decisions/ADR-0003-synchronous-rest-between-services.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "bookstore:web", "REST", "RestTemplate", "RestClient", "integration"]
+  - id: ADR-0004
+    type: decision
+    title: PostgreSQL for new databases
+    status: accepted
+    path: decisions/ADR-0004-postgresql-for-new-databases.md
+    tags: ["PostgreSQL", "MySQL", "database", "data ownership"]
+  - id: ADR-0005
+    type: decision
+    title: RestClient for new inter-service clients
+    status: accepted
+    path: decisions/ADR-0005-restclient-for-new-service-clients.md
+    tags: ["RestClient", "RestTemplate", "Spring Boot", "integration"]
