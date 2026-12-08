@@ -62,6 +62,12 @@ artifacts:
     status: active
     path: patterns/PAT-001-remote-service-client.md
     tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "RestClient", "RestTemplate", "integration"]
+  - id: RA-001
+    type: reference-architecture
+    title: BookStore system context
+    status: active
+    path: reference-architectures/RA-001-bookstore-system-context.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "bookstore:web", "Kubernetes", "ingress-nginx", "PostgreSQL", "MySQL", "AWS Lambda", "system context"]
   - id: ADR-0001
     type: decision
     title: Record architecture decisions
