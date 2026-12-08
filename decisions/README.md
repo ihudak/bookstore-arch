@@ -9,3 +9,5 @@ Each ADR here records one decision that binds more than one BookStore service ([
 | [ADR-0003](ADR-0003-synchronous-rest-between-services.md) | Services talk synchronously over REST | accepted | 2026-12-08 |
 | [ADR-0004](ADR-0004-postgresql-for-new-databases.md) | PostgreSQL for new databases | accepted | 2026-12-08 |
 | [ADR-0005](ADR-0005-restclient-for-new-service-clients.md) | RestClient for new inter-service clients | accepted | 2026-12-08 |
+| [ADR-0006](ADR-0006-each-service-enforces-its-own-rules-on-every-write.md) | Each service enforces its own rules on every write | proposed | 2026-12-08 |
+| [ADR-0007](ADR-0007-uniqueness-is-held-by-a-database-constraint.md) | Uniqueness is held by a database constraint | proposed | 2026-12-08 |
