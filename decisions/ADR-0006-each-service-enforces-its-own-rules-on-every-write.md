@@ -1,7 +1,7 @@
 ---
 id: ADR-0006
 title: Each service enforces its own rules on every write
-status: proposed
+status: accepted
 date: 2026-12-08
 deciders: ["BookStore architecture group"]
 tags: ["bookstore:ratings", "bookstore:web", "validation", "data integrity"]

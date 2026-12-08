@@ -101,12 +101,12 @@ artifacts:
   - id: ADR-0006
     type: decision
     title: Each service enforces its own rules on every write
-    status: proposed
+    status: accepted
     path: decisions/ADR-0006-each-service-enforces-its-own-rules-on-every-write.md
     tags: ["bookstore:ratings", "bookstore:web", "validation", "data integrity"]
   - id: ADR-0007
     type: decision
     title: Uniqueness is held by a database constraint
-    status: proposed
+    status: accepted
     path: decisions/ADR-0007-uniqueness-is-held-by-a-database-constraint.md
     tags: ["bookstore:ratings", "PostgreSQL", "database", "data integrity"]

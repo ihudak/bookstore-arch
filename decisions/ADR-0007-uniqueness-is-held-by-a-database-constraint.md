@@ -1,7 +1,7 @@
 ---
 id: ADR-0007
 title: Uniqueness is held by a database constraint
-status: proposed
+status: accepted
 date: 2026-12-08
 deciders: ["BookStore architecture group"]
 tags: ["bookstore:ratings", "PostgreSQL", "database", "data integrity"]
