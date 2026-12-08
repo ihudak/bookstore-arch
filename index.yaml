@@ -1,0 +1,4 @@
+# The catalog of BookStore's architecture artifacts.
+# One entry per artifact: id, type, title, status, path, tags.
+# Grouped by type, decisions last; a new ADR's entry is appended at the end.
+artifacts: []

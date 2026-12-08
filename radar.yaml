@@ -1,0 +1,5 @@
+# BookStore's technology radar.
+# ring: adopt | trial | assess | hold | retire
+# quadrant: languages-and-frameworks | platforms | tools | techniques
+# An entry on hold or retired names its replacement.
+entries: []
