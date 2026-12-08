@@ -6,11 +6,11 @@ tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:sto
 ---
 ## Rule
 
-A service calls each other BookStore service through one client class of its own, in its `repository` package, which takes its base URL from configuration and is the only place the calling service sends requests to that service from.
+A service sends its requests to another BookStore service only from client classes in its `repository` package, each taking its base URL from configuration, and a new client is a class of its own, named after the service it calls.
 
 ## Rationale
 
-With one client per remote service, the calls a service makes are easy to find, to change and to replace in tests, and a change to another service's API touches one class.
+With every call to another service kept in client classes, the calls a service makes are easy to find, to change and to replace in tests, and a change to another service's API touches only those classes.
 
 ## How to comply
 

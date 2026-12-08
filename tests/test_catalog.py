@@ -4,6 +4,7 @@ Run from the repository root:
 
     uv run --no-project --no-build --quiet --with pytest --with pyyaml python -m pytest -q tests
 """
+import datetime
 import re
 from pathlib import Path
 
@@ -70,9 +71,9 @@ def artifact_files():
 
 
 def adr_rows():
+    """(id, file, title, status, date) for every row of the ADR table in decisions/README.md."""
     table = DECISIONS / "README.md"
-    return [m.groups()[:2] + m.groups()[3:]
-            for m in map(ROW_RE.match, table.read_text(encoding="utf-8").splitlines()) if m]
+    return [m.groups() for m in map(ROW_RE.match, table.read_text(encoding="utf-8").splitlines()) if m]
 
 
 def headings(body):
@@ -140,6 +141,7 @@ def test_adrs_follow_template():
         found = [h for h in headings(body) if h in ADR_HEADINGS]
         assert found == list(ADR_HEADINGS), f"{path.name}: headings {found}, expected {list(ADR_HEADINGS)}"
         assert section(body, "## Decision"), f"{path.name}: empty Decision"
+        assert isinstance(meta["date"], datetime.date), f"{path.name}: date {meta['date']!r} is not YYYY-MM-DD"
 
 
 def test_rule_section_first_sentence():
@@ -157,11 +159,14 @@ def test_adr_table_lists_every_adr():
         if path.name not in NOT_ARTIFACTS:
             files[path.name] = split_frontmatter(path)[0]
     rows = adr_rows()
-    assert {(i, f) for i, f, _, _ in rows} == {(m.get("id"), name) for name, m in files.items()}, \
+    assert {(i, f) for i, f, *_ in rows} == {(m.get("id"), name) for name, m in files.items()}, \
         "decisions/README.md must have exactly one row per ADR: | [ID](file) | Title | status | date |"
-    for artifact_id, name, status, _ in rows:
-        assert files[name].get("status") == status, \
-            f"{name}: table says {status!r}, frontmatter says {files[name].get('status')!r}"
+    assert len(rows) == len(files), "decisions/README.md lists an ADR more than once"
+    for _, name, title, status, date in rows:
+        meta = files[name]
+        assert meta.get("title") == title, f"{name}: table title {title!r}, frontmatter {meta.get('title')!r}"
+        assert meta.get("status") == status, f"{name}: table says {status!r}, frontmatter says {meta.get('status')!r}"
+        assert str(meta.get("date")) == date, f"{name}: table date {date}, frontmatter {meta.get('date')}"
 
 
 def test_template_shape():
