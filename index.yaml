@@ -2,6 +2,66 @@
 # One entry per artifact: id, type, title, status, path, tags.
 # Grouped by type, decisions last; a new ADR's entry is appended at the end.
 artifacts:
+  - id: STD-API-001
+    type: standard
+    title: REST API conventions
+    status: active
+    path: standards/STD-API-001-rest-api-conventions.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "REST", "API", "springdoc-openapi"]
+  - id: STD-API-002
+    type: standard
+    title: Authenticate API callers
+    status: active
+    path: standards/STD-API-002-authenticate-api-callers.md
+    tags: ["bookstore:clients", "bookstore:carts", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:web", "API", "authentication", "security", "personal data"]
+  - id: STD-DEPLOY-001
+    type: standard
+    title: Kubernetes deployment
+    status: active
+    path: standards/STD-DEPLOY-001-kubernetes-deployment.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "bookstore:web", "Kubernetes", "ingress-nginx", "Docker", "GitHub Container Registry", "deployment"]
+  - id: STD-OBS-001
+    type: standard
+    title: Observability
+    status: active
+    path: standards/STD-OBS-001-observability.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "Dynatrace OneAgent", "OpenTelemetry", "observability"]
+  - id: STD-OPS-001
+    type: standard
+    title: Health and probes
+    status: active
+    path: standards/STD-OPS-001-health-and-probes.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "Spring Boot Actuator", "Kubernetes", "operations"]
+  - id: STD-OPS-002
+    type: standard
+    title: Service configuration
+    status: active
+    path: standards/STD-OPS-002-service-configuration.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "configuration", "Kubernetes", "operations"]
+  - id: STD-TEST-001
+    type: standard
+    title: Testing
+    status: active
+    path: standards/STD-TEST-001-testing.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "bookstore:web", "JUnit 5", "H2", "Karma", "Jasmine", "testing"]
+  - id: PRN-001
+    type: principle
+    title: Observable by default
+    status: active
+    path: principles/PRN-001-observable-by-default.md
+    tags: ["observability", "operations", "Dynatrace OneAgent", "OpenTelemetry"]
+  - id: PRN-002
+    type: principle
+    title: Boring technology first
+    status: active
+    path: principles/PRN-002-boring-technology-first.md
+    tags: ["technology choice", "radar"]
+  - id: PAT-001
+    type: pattern
+    title: Remote service client
+    status: active
+    path: patterns/PAT-001-remote-service-client.md
+    tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:storage", "bookstore:orders", "bookstore:ratings", "bookstore:payments", "bookstore:dynapay", "bookstore:ingest", "RestClient", "RestTemplate", "integration"]
   - id: ADR-0001
     type: decision
     title: Record architecture decisions

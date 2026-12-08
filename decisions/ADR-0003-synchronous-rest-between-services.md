@@ -8,7 +8,7 @@ tags: ["bookstore:books", "bookstore:clients", "bookstore:carts", "bookstore:sto
 ---
 ## Context
 
-BookStore's services call each other over HTTP: each service has one client class per service it depends on, which sends JSON requests to that service's `/api/v1/<service>` API ([PAT-001](../patterns/PAT-001-remote-service-client.md)). There is no message broker in the system, and none of the builds depends on one.
+BookStore's services call each other over HTTP: each service has one client class per service it depends on, which sends JSON requests to that service's `/api/v1/` API ([PAT-001](../patterns/PAT-001-remote-service-client.md)). There is no message broker in the system, and none of the builds depends on one.
 
 A broker would bring asynchronous delivery, retries and fan-out, and with them a new platform to run, new failure modes and a second way for services to depend on each other.
 
