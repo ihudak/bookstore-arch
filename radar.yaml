@@ -2,4 +2,138 @@
 # ring: adopt | trial | assess | hold | retire
 # quadrant: languages-and-frameworks | platforms | tools | techniques
 # An entry on hold or retired names its replacement.
-entries: []
+entries:
+  # languages-and-frameworks
+  - name: Angular
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: The web store's framework (21.1).
+  - name: Datafaker
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: Generates realistic test and load data; the maintained successor to JavaFaker.
+  - name: Jasmine
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: The web store's unit-test framework, run by Karma.
+  - name: Java
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: Every backend service is written in Java 21.
+  - name: JavaFaker
+    quadrant: languages-and-frameworks
+    ring: retire
+    replacement: Datafaker
+    description: Unmaintained since its 1.0.2 release; the load generator still uses it. Use Datafaker.
+  - name: JUnit 5
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: The backend services' test framework.
+  - name: Node.js
+    quadrant: languages-and-frameworks
+    ring: trial
+    description: A runtime for small serverless functions, such as the bank-check Lambda.
+  - name: Python
+    quadrant: languages-and-frameworks
+    ring: trial
+    description: A language for small serverless functions, such as the bank-check Lambda.
+  - name: RestClient
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: Spring's synchronous HTTP client for new inter-service clients (ADR-0005).
+  - name: RestTemplate
+    quadrant: languages-and-frameworks
+    ring: hold
+    replacement: RestClient
+    description: In maintenance mode upstream; existing clients stay until their service is next substantially changed. New clients use RestClient (ADR-0005).
+  - name: Spring Boot
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: The framework of every backend service (3.5).
+  - name: Spring Boot Actuator
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: Health, info and probe endpoints for every service (STD-OPS-001).
+  - name: Spring Data JPA
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: Persistence for every service that owns a database.
+  - name: springdoc-openapi
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: Publishes each service's OpenAPI description and Swagger UI (2.8).
+  - name: TypeScript
+    quadrant: languages-and-frameworks
+    ring: adopt
+    description: The web store's language.
+
+  # platforms
+  - name: AWS Lambda
+    quadrant: platforms
+    ring: trial
+    description: Hosts small external functions, such as the bank check dynapay calls.
+  - name: Eclipse Temurin
+    quadrant: platforms
+    ring: adopt
+    description: The JDK base image of every backend service's container.
+  - name: H2
+    quadrant: platforms
+    ring: adopt
+    description: In-memory database for service tests only, never in a deployment.
+  - name: Kubernetes
+    quadrant: platforms
+    ring: adopt
+    description: Runs every BookStore service, in the bookstore namespace (STD-DEPLOY-001).
+  - name: MySQL
+    quadrant: platforms
+    ring: hold
+    replacement: PostgreSQL
+    description: Existing service databases stay on MySQL; new databases use PostgreSQL (ADR-0004).
+  - name: PostgreSQL
+    quadrant: platforms
+    ring: adopt
+    description: The relational database for new services (ADR-0004).
+
+  # tools
+  - name: Docker
+    quadrant: tools
+    ring: adopt
+    description: Builds every service's container image.
+  - name: Dynatrace OneAgent
+    quadrant: tools
+    ring: adopt
+    description: One of the two observability agents a service can run with (STD-OBS-001).
+  - name: GitHub Actions
+    quadrant: tools
+    ring: adopt
+    description: Continuous integration for the code and this repository.
+  - name: GitHub Container Registry
+    quadrant: tools
+    ring: adopt
+    description: Hosts the service images (ghcr.io/ihudak).
+  - name: Gradle
+    quadrant: tools
+    ring: adopt
+    description: Builds and tests the backend services as one multi-project build.
+  - name: ingress-nginx
+    quadrant: tools
+    ring: adopt
+    description: Routes /api/<service>/ to each service (STD-DEPLOY-001).
+  - name: Karma
+    quadrant: tools
+    ring: adopt
+    description: Runs the web store's unit tests.
+  - name: OpenTelemetry
+    quadrant: tools
+    ring: adopt
+    description: The vendor-neutral observability agent a service can run with instead of OneAgent (STD-OBS-001).
+
+  # techniques
+  - name: Architecture decision records
+    quadrant: techniques
+    ring: adopt
+    description: Decisions that bind more than one service are recorded as ADRs (ADR-0001).
+  - name: Database per service
+    quadrant: techniques
+    ring: adopt
+    description: Each service owns its database and no other service connects to it (ADR-0002).
